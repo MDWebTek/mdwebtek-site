@@ -717,7 +717,6 @@ function lightsOn(){
   /* chat bubble pops up, "typing…" then the message */
   setTimeout(() => $("#bubble").classList.add("show"), 1800);
   setTimeout(() => $("#bubbleText").textContent = CONFIG.bubbleText, 3300);
-  try{ sessionStorage.setItem("lit","1"); }catch(e){}
 }
 
 $("#fab").addEventListener("click", () => lit ? openSheet() : lightsOn());
@@ -749,8 +748,7 @@ function openWith(topicName, eventName){
 $("#offerBtn").addEventListener("click", () => openWith("the founding offer", "offer_claim"));
 $("#consultBtn").addEventListener("click", () => openWith("a free Vision Call", "vision_call_click"));
 
-/* returning in the same visit? skip the dark room */
-try{ if (sessionStorage.getItem("lit")) { dark.style.display="none"; lit=false; lightsOn(); } }catch(e){}
+/* every visit (and every refresh) starts in the dark */
 </script>
 </body>
 </html>
