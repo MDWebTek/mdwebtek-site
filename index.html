@@ -28,7 +28,7 @@
   }
   h1,h2,h3{font-family:"Fraunces",Georgia,serif;letter-spacing:-.02em;line-height:1.1}
   h1,h2,h3,.no-sell{text-wrap:balance}
-  main{max-width:520px;margin:0 auto;padding:20px 20px 140px}
+  main{max-width:520px;margin:0 auto;padding:20px 20px calc(240px + env(safe-area-inset-bottom))}
 
   /* ---------- PAGE CONTENT ---------- */
   .proof-bar{
@@ -749,6 +749,14 @@ $("#offerBtn").addEventListener("click", () => openWith("the founding offer", "o
 $("#consultBtn").addEventListener("click", () => openWith("a free Vision Call", "vision_call_click"));
 
 /* every visit (and every refresh) starts in the dark */
+
+/* Sarah's bubble steps aside when the bottom buttons are on screen (the red 1 stays) */
+(function(){
+  const fin = document.querySelector(".final"); if (!fin || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) $("#bubble").classList.remove("show");
+  }, { threshold: .25 }).observe(fin);
+})();
 </script>
 </body>
 </html>
