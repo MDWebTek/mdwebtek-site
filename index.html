@@ -27,6 +27,7 @@
     -webkit-font-smoothing:antialiased; overflow-x:hidden;
   }
   h1,h2,h3{font-family:"Fraunces",Georgia,serif;letter-spacing:-.02em;line-height:1.1}
+  h1,h2,h3,.no-sell{text-wrap:balance}
   main{max-width:520px;margin:0 auto;padding:20px 20px 140px}
 
   /* ---------- PAGE CONTENT ---------- */
@@ -145,6 +146,9 @@
   .open .scrim{opacity:1;pointer-events:auto}
   .open .sheet{transform:none}
   .grab{width:40px;height:5px;border-radius:9px;background:#ddd;margin:0 auto 16px}
+  .sheet-x{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:0;
+    background:#F1ECE4;color:#1A1714;font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center}
+  .sheet-x:active{transform:scale(.92)}
   .sheet-head{display:flex;gap:12px;align-items:center;margin-bottom:14px}
   .avatar{width:52px;height:52px;border-radius:50%;background:#E9DCC6 center/cover;position:relative;flex:none;
     display:grid;place-items:center;font-weight:700;font-family:"Fraunces",serif;font-size:22px}
@@ -178,6 +182,63 @@
   .spots{font-size:14px;color:var(--glow);font-weight:700;margin-bottom:16px}
   .sheet-offer{background:#FFF3D1;color:#5a4000;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px}
 
+  /* ---------- WHAT WE BUILD ---------- */
+  .services{margin-bottom:30px}
+  .svc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:12px}
+  .svc-icon{width:44px;height:44px;border-radius:14px;background:#FFF3D1;display:grid;place-items:center;font-size:22px;margin-bottom:10px}
+  .svc h3{font-size:22px;margin-bottom:6px}
+  .svc p{color:var(--muted);font-size:16px}
+  .svc ul{margin:10px 0 0 0;padding:0;list-style:none}
+  .svc li{position:relative;padding-left:26px;margin-bottom:6px;font-size:16px}
+  .svc li::before{content:"✓";position:absolute;left:0;color:var(--wa-dark);font-weight:700}
+  .platforms{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .ad-big{font-family:"Fraunces",serif;font-size:24px;margin-top:12px}
+  .ad-big b{background:linear-gradient(transparent 60%,var(--glow) 60%)}
+  .platforms span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-size:15px;font-weight:700;box-shadow:0 3px 10px rgba(60,40,10,.06)}
+  .platforms span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+  .platforms span.more{background:#1A1714;color:#fff;border-color:#1A1714}
+  .platforms span.more::before{display:none}
+  /* pop-in like popcorn */
+  .platforms.ready span{opacity:0;transform:scale(.6) translateY(8px)}
+  .platforms.pop span{animation:pop .45s cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes pop{to{opacity:1;transform:none}}
+  .svc-note{text-align:center;color:var(--muted);font-size:15px;margin-top:14px}
+
+  /* ---------- TEAM EXTENSION ---------- */
+  .team-ext{background:var(--ink);color:#fff;border-radius:28px;padding:26px 20px;margin-bottom:28px;text-align:center}
+  .team-ext h2{font-size:28px;margin-bottom:8px}
+  .team-ext > p{color:#D8D0C4;margin-bottom:18px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
+  .compare .col{border-radius:16px;padding:14px 12px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+  .compare b{font-size:15px;margin-bottom:2px}
+  .compare .no{background:rgba(255,255,255,.06);color:#a89f93}
+  .compare .yes{background:#FFF3D1;color:#1A1714}
+  .compare .yes span{font-weight:500}
+
+  /* bottom-of-page colors: each line has its own job */
+  .final h2.final-1{color:#1A1714;font-size:32px;margin-bottom:10px}
+  .final p.final-past{font-family:"Fraunces",serif;font-weight:600;font-size:22px;color:#7A7166;margin:0 0 2px;line-height:1.3}
+  .final p.final-now{font-family:"Fraunces",serif;font-weight:800;font-size:24px;color:#1A1714;margin:0 0 16px;line-height:1.3}
+  .final-now span{background:linear-gradient(transparent 55%,var(--glow) 55%);padding:0 2px}
+  .final p.final-body{color:#6B635A;font-size:16px;margin-bottom:12px}
+  .final-body b{color:#1A1714}
+  .no-sell{display:inline-block;background:#E8F7EE;color:#0B6B53;border:1.5px solid #BFE8CF;border-radius:14px;
+    padding:10px 14px;font-weight:700;font-size:15px;margin-bottom:18px}
+
+  /* ---------- VALUES ---------- */
+  .values{margin-bottom:30px}
+  .values-intro{color:var(--muted);margin:-6px 0 14px}
+  .value{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:12px}
+  .value-icon{flex:none;width:46px;height:46px;border-radius:14px;background:#FFF3D1;display:grid;place-items:center;font-size:22px}
+  .value h3{font-size:22px;margin-bottom:4px}
+  .value p{color:var(--muted);font-size:16px}
+  .say-no{background:var(--ink);color:#fff;border-radius:22px;padding:20px;margin-top:4px}
+  .say-no-tag{display:inline-block;background:var(--glow);color:#1A1714;font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px;margin-bottom:10px}
+  .say-no p{color:#D8D0C4;font-size:16px;margin-bottom:8px}
+  .say-no p:last-child{margin-bottom:0}
+  .say-no b{color:#fff}
+
   /* ---------- PHONE-ONLY EXTRAS ---------- */
   .is-phone .fab{background:radial-gradient(circle at 50% 40%,#4a3a12,#1b1b1b 70%);
     box-shadow:0 0 28px 6px rgba(255,200,61,.45);animation:pulse 1.8s infinite, glow 1.8s infinite}
@@ -203,8 +264,8 @@
 
   <section class="hero">
     <h1 id="headline">Now that you can see… <em>let's make sure your customers can see you.</em></h1>
-    <p id="subhead">Custom websites, custom ads, and custom apps for small businesses. Not a big agency. A real team that texts you back.</p>
-    <button class="btn btn-wa" id="consultBtn" style="margin-bottom:24px">📅 Book my free 30-min consultation</button>
+    <p id="subhead">Custom websites, custom ads, and custom apps. <b style="color:#1A1714">From local to international. From small-scale to globally scalable.</b> Like having your own in-house marketing team, without hiring another person.</p>
+    <button class="btn btn-wa" id="consultBtn" style="margin-bottom:24px">📅 Book my free 30-min Vision Call</button>
   </section>
 
   <div class="stats" id="stats"></div>
@@ -239,9 +300,102 @@
     </div>
   </section>
 
+  <!-- ===== WHY PEOPLE LOVE WORKING WITH US ===== -->
+  <section class="values">
+    <h2 class="section-title">Why people love working with us</h2>
+    <p class="values-intro">Two core values. We don't bend on either one.</p>
+
+    <div class="value">
+      <div class="value-icon">🔍</div>
+      <div>
+        <h3>Transparency</h3>
+        <p>No hidden surprises. You always know what we're doing, why we're doing it, and what it costs.</p>
+      </div>
+    </div>
+
+    <div class="value">
+      <div class="value-icon">💬</div>
+      <div>
+        <h3>Communication</h3>
+        <p>Real people who text you back. You'll never have to wonder, "What's going on with my project?"</p>
+      </div>
+    </div>
+
+    <div class="say-no">
+      <div class="say-no-tag">✋ We say no on purpose</div>
+      <p>We turn away projects that aren't a great fit, <b>even when it costs us money.</b> A bad fit isn't fair to you, and it isn't fair to us.</p>
+      <p>That's why the first call is about <b>fit and clarity</b>, not selling. And when we say yes, <b>we're all in.</b></p>
+    </div>
+  </section>
+
+  <!-- ===== WHAT WE BUILD (edit the words here) ===== -->
+  <section class="services">
+    <h2 class="section-title">What we build</h2>
+
+    <div class="svc">
+      <div class="svc-icon">🌐</div>
+      <h3>Custom Websites</h3>
+      <p>Pages that grab attention and turn visitors into texts, calls, and customers. Just like this one.</p>
+    </div>
+
+    <div class="svc">
+      <div class="svc-icon">📣</div>
+      <h3>Custom Ads</h3>
+      <p>We plan, build, and run ads where your customers already look and scroll 👀</p>
+      <div class="ad-big"><b>7+ platforms.</b> One team.</div>
+      <div class="platforms" id="platforms">
+        <span style="--c:#FF0000">YouTube</span>
+        <span style="--c:#1877F2">Facebook</span>
+        <span style="--c:#E1306C">Instagram</span>
+        <span style="--c:#FFE600">Snapchat</span>
+        <span style="--c:#E60023">Pinterest</span>
+        <span style="--c:#FF4500">Reddit</span>
+        <span style="--c:#0A66C2">LinkedIn</span>
+        <span class="more">✨ + more</span>
+      </div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-icon">📱</div>
+      <h3>Custom Apps</h3>
+      <p>Apps for your customers, and business apps for your own teams:</p>
+      <ul>
+        <li>Apps for internal teams and departments</li>
+        <li>Secure employee logins</li>
+        <li>Team communication, all organized in one place</li>
+      </ul>
+    </div>
+
+    <p class="svc-note">Small business or big company, every plan is built around <b>your</b> goals.</p>
+  </section>
+
+  <!-- ===== EXTENSION OF YOUR TEAM ===== -->
+  <section class="team-ext">
+    <div class="offer-tag">🤝 Extend your team, not your payroll</div>
+    <h2>Think of us as an extension of your team.</h2>
+    <p>It feels like your marketing is in-house,<br>without the cost of hiring another person.</p>
+    <div class="compare">
+      <div class="col no">
+        <b>Hiring someone new</b>
+        <span>✕ Job posts &amp; interviews</span>
+        <span>✕ Weeks of training</span>
+        <span>✕ One person, one skill set</span>
+      </div>
+      <div class="col yes">
+        <b>MDWebTek</b>
+        <span>✓ One text away</span>
+        <span>✓ Ready to start now</span>
+        <span>✓ Websites, ads &amp; apps in one team</span>
+      </div>
+    </div>
+  </section>
+
   <section class="final">
-    <h2>Got a business? Let's turn its lights on. 💡</h2>
-    <p>Book your <b>free 30-minute consultation</b> by text. No forms. No pushy sales.</p>
+    <h2 class="final-1">Got a business?</h2>
+    <p class="final-past">You turned on our lights.</p>
+    <p class="final-now"><span>Now let's turn on yours. 💡</span></p>
+    <p class="final-body">Book a free 30-minute <b>Vision Call</b> by text.<br>You'll leave with <b>real clarity</b> on your next steps.</p>
+    <div class="no-sell">🛡️ Our team isn't allowed to sell you on the first call.</div>
     <a class="btn btn-wa" data-go="wa" href="#">💬 Message on WhatsApp</a>
     <a class="btn btn-sms" data-go="sms" href="#">✉️ Send a regular text</a>
   </section>
@@ -275,6 +429,7 @@
   <div class="scrim" id="scrim"></div>
   <div class="sheet" role="dialog" aria-label="Start a chat">
     <div class="grab"></div>
+    <button class="sheet-x" id="sheetX" aria-label="Close chat">✕</button>
     <div class="sheet-head">
       <div class="avatar" id="sheetAvatar">Y</div>
       <div><h3 id="sheetName">Your Name</h3><div class="online" id="onlineText">● Online now</div></div>
@@ -307,9 +462,9 @@ const CONFIG = {
   replyTime: "~30 minutes",
   hours: { start: 9, end: 21 },     // when you show "Online now" (24-hour clock, visitor's time)
   proofText: "Real reviews from real clients",
-  bubbleText: "Hi, I'm Sarah 👋 Want a free 30-minute consultation? Tell me what your business does and I'll book you in.",
+  bubbleText: "Hi, I'm Sarah 👋 Want a free 30-minute Vision Call? Tell me what your business does and I'll book you in.",
   firstMessage: "Hi Sarah! I just turned on the lights 💡 I'm interested in",
-  topics: ["a free 30-min consult", "a custom website", "custom ads", "a custom app", "the founding offer"],
+  topics: ["a free Vision Call", "a custom website", "custom ads", "a custom app", "the founding offer"],
 
   // The 3 number boxes. ONLY true numbers!
   stats: [
@@ -319,7 +474,7 @@ const CONFIG = {
   ],
 
   bio1: "I've spent 10+ years building businesses of my own: running Facebook ads, making websites, and building apps. I learned what works the hard way, with my own money.",
-  bio2: "Now I help small businesses skip the guessing. No cookie-cutter packages: every quote is custom, because every business is different. Tap the green button, tell us about your business, and Sarah will book your free 30-minute consultation.",
+  bio2: "Now I help businesses of every size skip the guessing. No cookie-cutter packages: every quote is custom, because every business is different. Tap the green button, tell us about your business, and Sarah will book your free 30-minute Vision Call. You'll leave with real clarity, whether we work together or not.",
 
   // ⚠️ Only REAL reviews from REAL clients (ask them first). tag = what you did for them.
   reviews: [
@@ -335,7 +490,7 @@ const CONFIG = {
   offer: {
     on: true,
     title: "First 5 businesses only",
-    text: "Custom apps, custom ads, and custom websites. Start with a free 30-minute consultation, get a custom quote made for your business, and lock in founding-client pricing.",
+    text: "Custom apps, custom ads, and custom websites. Start with a free 30-minute Vision Call, get real clarity and a custom quote made for your business, and lock in founding-client pricing.",
     spotsLeft: 5,            // change this by hand when someone signs up (be honest!)
     totalSpots: 5,
     ends: "2026-12-31T23:59:59-05:00",   // Dec 31, 2026, midnight New York time
@@ -562,7 +717,21 @@ $("#fab").addEventListener("click", () => lit ? openSheet() : lightsOn());
 $("#bubble").addEventListener("click", e => { if (!e.target.closest(".x")) openSheet(); });
 $("#bubbleX").addEventListener("click", e => { e.stopPropagation(); $("#bubble").classList.remove("show"); });
 function openSheet(){ track("sheet_open"); $("#bubble").classList.remove("show"); $("#sheetWrap").classList.add("open"); }
-$("#scrim").addEventListener("click", () => $("#sheetWrap").classList.remove("open"));
+function closeSheet(){ $("#sheetWrap").classList.remove("open"); track("sheet_close"); }
+$("#scrim").addEventListener("click", closeSheet);
+$("#sheetX").addEventListener("click", closeSheet);
+addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+/* ad platforms pop in one by one when you scroll to them */
+(function(){
+  const box = document.getElementById("platforms"); if (!box) return;
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  box.classList.add("ready");
+  [...box.children].forEach((el,i) => el.style.animationDelay = (i*110) + "ms");
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) { box.classList.add("pop"); obs.disconnect(); }
+  }, { threshold: .4 }).observe(box);
+})();
+
 /* buttons that open the chat card with a topic already picked */
 function openWith(topicName, eventName){
   track(eventName);
@@ -571,7 +740,7 @@ function openWith(topicName, eventName){
   openSheet();
 }
 $("#offerBtn").addEventListener("click", () => openWith("the founding offer", "offer_claim"));
-$("#consultBtn").addEventListener("click", () => openWith("a free 30-min consult", "consult_click"));
+$("#consultBtn").addEventListener("click", () => openWith("a free Vision Call", "vision_call_click"));
 
 /* returning in the same visit? skip the dark room */
 try{ if (sessionStorage.getItem("lit")) { dark.style.display="none"; lit=false; lightsOn(); } }catch(e){}
