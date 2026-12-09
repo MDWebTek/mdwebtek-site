@@ -70,7 +70,7 @@
   .founder .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,var(--ink))}
   .founder .body{padding:0 22px 26px;margin-top:-40px;position:relative;z-index:1}
   .founder h2{font-size:30px;margin-bottom:4px}
-  .founder .role{color:var(--glow);font-size:14px;font-weight:700;margin-bottom:12px;letter-spacing:.04em;text-transform:uppercase}
+  .founder .role{color:var(--glow);font-size:15px;font-weight:700;margin-bottom:12px}
   .founder p{color:#D8D0C4;font-size:16px;margin-bottom:12px}
   .sig{font-family:"Fraunces",serif;font-style:italic;font-size:22px;color:#fff}
 
@@ -126,6 +126,18 @@
   .dot{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:#ff3b30;border:2px solid #fff;
     color:#fff;font-size:10px;font-weight:700;display:none;place-items:center}
   .fab{position:relative}
+  /* icons inside buttons */
+  .ico{display:inline-grid;place-items:center;width:24px;height:24px;flex:none}
+  .ico img,.ico svg{width:24px;height:24px;display:block}
+  /* green tappable words in the founder story */
+  .inline-cta{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--wa);cursor:pointer;
+    text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+  .founder .hint{color:#A79F94;white-space:nowrap}
+  .fab-wrap{position:relative}
+  .arc{position:absolute;left:50%;bottom:50px;width:112px;transform:translateX(-50%);overflow:visible;pointer-events:none;
+    opacity:0;transition:opacity .3s}
+  .arc text{font:800 13px "DM Sans",sans-serif;fill:#1A1714;letter-spacing:0;paint-order:stroke;stroke:#FBF7F0;stroke-width:4px;stroke-linejoin:round}
+  .widget.wa:not(.talking) .arc{opacity:1}
   .widget.wa .dot{display:grid}
   .widget.wa.seen .dot{display:none}   /* badge clears once they've seen Sarah's message */
 
@@ -287,14 +299,6 @@
     <small id="screenshotNote">Name hidden for privacy. Shared with permission.</small>
   </section>
 
-  <section class="offer" id="offer">
-    <div class="offer-tag">🔥 Founding Client Offer</div>
-    <h2 id="offerTitle">First 5 businesses only</h2>
-    <p id="offerText">Your offer details go here.</p>
-    <div class="countdown" id="countdown"></div>
-    <div class="spots"><span id="spotsLeft">5</span> of 5 spots left · ends <span id="offerEndText">Dec 31, 2026</span></div>
-    <button class="btn btn-wa" id="offerBtn">💬 Claim my spot</button>
-  </section>
 
   <section class="founder">
     <div class="photo" id="founderPhoto">🙂</div>
@@ -349,11 +353,12 @@
       <div class="svc-icon">📣</div>
       <h3>Custom Ads</h3>
       <p>We plan, build, and run ads where your customers already look and scroll 👀</p>
-      <div class="ad-big"><b>7+ platforms.</b> One team.</div>
+      <div class="ad-big"><b>8+ platforms.</b> One team.</div>
       <div class="platforms" id="platforms">
         <span style="--c:#FF0000">YouTube</span>
         <span style="--c:#1877F2">Facebook</span>
         <span style="--c:#E1306C">Instagram</span>
+        <span style="--c:#FE2C55">TikTok</span>
         <span style="--c:#FFE600">Snapchat</span>
         <span style="--c:#E60023">Pinterest</span>
         <span style="--c:#FF4500">Reddit</span>
@@ -402,9 +407,8 @@
     <p class="final-past">You turned on our lights.</p>
     <p class="final-now"><span>Now let's turn on yours. 💡</span></p>
     <p class="final-body">Book a free 30-minute <b>Vision Call</b> by text.<br>You'll leave with <b>real clarity</b> on your next steps.</p>
-    <div class="no-sell">🛡️ Our team isn't allowed to sell you on the first call.</div>
-    <a class="btn btn-wa" data-go="wa" href="#">💬 Message on WhatsApp</a>
-    <a class="btn btn-sms" data-go="sms" href="#">✉️ Send a regular text</a>
+    <a class="btn btn-wa" data-go="wa" href="#"><span class="ico ico-wa"><img src="whatsapp-logo.png" alt="" onerror="this.parentNode.textContent='💬'"></span> Message on WhatsApp</a>
+    <a class="btn btn-sms" data-go="sms" href="#"><span class="ico ico-txt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11.1c0 2.5 1.4 4.8 3.6 6.2-.2 1.4-.9 2.7-2 3.6 2.2.1 4.2-.6 5.6-1.8.9.2 1.8.3 2.8.3 5.5 0 10-3.6 10-8.2S17.5 3 12 3z" fill="#0A7CFF"/></svg></span> Send a regular text</a>
   </section>
 
   <footer>© <span id="yr"></span> · MDWebTek</footer>
@@ -425,10 +429,16 @@
     <span id="bubbleText"><span class="typing"><i></i><i></i><i></i></span></span>
   </div>
   <div class="label" id="label">Tap to Turn On the Lights</div>
-  <button class="fab" id="fab" aria-label="Turn on the lights">
-    <span id="fabIcon">🔦</span>
-    <span class="dot">1</span>
-  </button>
+  <div class="fab-wrap">
+    <svg class="arc" viewBox="0 0 120 52" aria-hidden="true">
+      <path id="arcPath" d="M 16 50 A 44 44 0 0 1 104 50" fill="none"/>
+      <text><textPath href="#arcPath" startOffset="50%" text-anchor="middle">Click to Text</textPath></text>
+    </svg>
+    <button class="fab" id="fab" aria-label="Turn on the lights">
+      <span id="fabIcon">🔦</span>
+      <span class="dot">1</span>
+    </button>
+  </div>
 </div>
 
 <!-- ============ CHAT SHEET ============ -->
@@ -441,12 +451,12 @@
       <div class="avatar" id="sheetAvatar">Y</div>
       <div><h3 id="sheetName">Your Name</h3><div class="online" id="onlineText">● Online now · replies in <span id="replyTime">~30 min</span></div></div>
     </div>
-    <div class="sheet-offer" id="sheetOffer">🔥 <b><span id="sheetSpots">5</span> founding spots left</b> · ends Dec 31</div>
+    <div class="sheet-offer" id="sheetOffer"></div>
     <div class="msg-wrap"><div class="msg"><span id="previewMsg"></span></div><small class="delivered">Your first message</small></div>
     <div class="chips-label">I'm interested in:</div>
     <div class="chips" id="chips"></div>
-    <a class="btn btn-wa" data-go="wa" href="#">💬 Start chat on WhatsApp</a>
-    <a class="btn btn-sms" data-go="sms" href="#">✉️ Or send an iMessage / text</a>
+    <a class="btn btn-wa" data-go="wa" href="#"><span class="ico ico-wa"><img src="whatsapp-logo.png" alt="" onerror="this.parentNode.textContent='💬'"></span> Start chat on WhatsApp</a>
+    <a class="btn btn-sms" data-go="sms" href="#"><span class="ico ico-txt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11.1c0 2.5 1.4 4.8 3.6 6.2-.2 1.4-.9 2.7-2 3.6 2.2.1 4.2-.6 5.6-1.8.9.2 1.8.3 2.8.3 5.5 0 10-3.6 10-8.2S17.5 3 12 3z" fill="#0A7CFF"/></svg></span> Or send an iMessage / text</a>
     <div class="privacy">🔒 Your number stays private. No spam, ever.</div>
   </div>
 </div>
@@ -463,15 +473,15 @@ const CONFIG = {
   chatPhoto: "",                    // e.g. "sarah.jpg" ("" = shows the letter S)
 
   // You (the founder section)
-  name: "Your Name",                // ← your full name
-  role: "Founder · MDWebTek",
+  name: "Nafiz Elgun",
+  role: "Nafiz Elgun, Founder of MDWebTek",
   photo: "",                        // e.g. "founder.jpg" (put the file next to index.html)
   replyTime: "~30 minutes",
   hours: { start: 9, end: 21 },     // when you show "Online now" (24-hour clock, visitor's time)
   proofText: "Real reviews from real clients",
   bubbleText: "Hi, I'm Sarah 👋 Want a free 30-minute Vision Call? Tell me what your business does and I'll book you in.",
   firstMessage: "Hi Sarah! I just turned on the lights 💡 I'm interested in",
-  topics: ["a free Vision Call", "a custom website", "custom ads", "a custom app", "the founding offer"],
+  topics: ["a free Vision Call", "a custom website", "custom ads", "a custom app", "the $350 ad credits"],
 
   // The 3 number boxes. ONLY true numbers!
   stats: [
@@ -480,8 +490,8 @@ const CONFIG = {
     { count: 30, prefix: "~", suffix: " min", label: "avg reply time" }
   ],
 
-  bio1: "I've spent 10+ years building businesses of my own: running Facebook ads, making websites, and building apps. I learned what works the hard way, with my own money.",
-  bio2: "Now I help businesses of every size skip the guessing. No cookie-cutter packages: every quote is custom, because every business is different. Tap the green button, tell us about your business, and Sarah will book your free 30-minute Vision Call. You'll leave with real clarity, whether we work together or not.",
+  bio1: "I've spent 10+ years building businesses of my own: running Facebook ads, making websites, and building apps.",
+  bio2: "Skip the guessing game. No cookie-cutter packages: every quote is custom, because every business is different. {btn}, tell us about your business, and Sarah will book your free 30-minute Vision Call. You'll leave with real clarity, whether we work together or not.",
 
   // ⚠️ Only REAL reviews from REAL clients (ask them first). tag = what you did for them.
   reviews: [
@@ -493,15 +503,12 @@ const CONFIG = {
   // Client text screenshot: put the picture next to index.html, type its name here. "" = hide it.
   screenshot: "",
 
-  // Founding client offer
+  // $350 ad credit offer (shows in the chat card until the deadline)
   offer: {
     on: true,
-    title: "First 5 businesses only",
-    text: "Custom apps, custom ads, and custom websites. Start with a free 30-minute Vision Call, get real clarity and a custom quote made for your business, and lock in founding-client pricing.",
-    spotsLeft: 5,            // change this by hand when someone signs up (be honest!)
-    totalSpots: 5,
-    ends: "2026-12-31T23:59:59-05:00",   // Dec 31, 2026, midnight New York time
-    endText: "Dec 31, 2026"
+    chatPill: "🎁 <b>Get $350 in advertising credits</b> · before Dec 31",
+    topic: "the $350 ad credits",
+    ends: "2026-12-31T23:59:59-05:00"   // Dec 31, 2026, midnight New York time
   }
 };
 /* ===================================================== */
@@ -511,10 +518,11 @@ const root = document.documentElement;
 
 /* fill page from CONFIG */
 $("#proofText").textContent = CONFIG.proofText;
-$("#founderName").textContent = "Hi, I'm " + CONFIG.name.split(" ")[0];
+$("#founderName").textContent = "Hi, I'm your marketing consultant";
 $("#founderRole").textContent = CONFIG.role;
 $("#founderBio1").textContent = CONFIG.bio1;
-$("#founderBio2").textContent = CONFIG.bio2;
+$("#founderBio2").innerHTML = CONFIG.bio2.replace("{btn}",
+  '<button class="inline-cta" id="bioCta">Tap the green button</button> <span class="hint">(bottom right ↘)</span>');
 $("#founderSig").textContent = "— " + CONFIG.name;
 $("#bubbleName").textContent = `${CONFIG.chatName} · ${CONFIG.chatRole}`;
 $("#sheetName").innerHTML = `${CONFIG.chatName} <small style="font:500 13px 'DM Sans';color:#6B635A">· ${CONFIG.chatRole}</small>`;
@@ -542,27 +550,13 @@ $("#stats").innerHTML = CONFIG.stats.map(s => s.text
 if (CONFIG.screenshot) $("#screenshotImg").src = CONFIG.screenshot;
 else $("#screenshotBox").style.display = "none";
 
-/* founding offer + countdown (hides itself after the deadline or when spots run out) */
+/* $350 ad credit pill in the chat card (hides itself after the deadline) */
 const O = CONFIG.offer, endTime = new Date(O.ends).getTime();
-const offerLive = () => O.on && O.spotsLeft > 0 && Date.now() < endTime;
-if (offerLive()) {
-  $("#offerTitle").textContent = O.title;
-  $("#offerText").textContent = O.text;
-  $("#spotsLeft").textContent = O.spotsLeft;
-  $("#offerEndText").textContent = O.endText;
-  $("#sheetSpots").textContent = O.spotsLeft;
-  document.querySelector(".spots").innerHTML = `<span>${O.spotsLeft}</span> of ${O.totalSpots} spots left · ends ${O.endText}`;
-  const tick = () => {
-    let s = Math.max(0, Math.floor((endTime - Date.now())/1000));
-    if (!s) { $("#offer").style.display = $("#sheetOffer").style.display = "none"; return; }
-    const d = Math.floor(s/86400), hh = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), sec = s%60;
-    $("#countdown").innerHTML = [[d,"days"],[hh,"hrs"],[m,"min"],[sec,"sec"]]
-      .map(([v,l]) => `<div><b>${String(v).padStart(2,"0")}</b><small>${l}</small></div>`).join("");
-  };
-  tick(); setInterval(tick, 1000);
+if (O.on && Date.now() < endTime) {
+  $("#sheetOffer").innerHTML = O.chatPill;
 } else {
-  $("#offer").style.display = "none"; $("#sheetOffer").style.display = "none";
-  CONFIG.topics = CONFIG.topics.filter(t => t !== "the founding offer");
+  $("#sheetOffer").style.display = "none";
+  CONFIG.topics = CONFIG.topics.filter(t => t !== O.topic);
 }
 
 $("#reviews").innerHTML = CONFIG.reviews.map(r => `
@@ -698,7 +692,10 @@ function countUp(){
 }
 
 /* ---------- LIGHTS ON! ---------- */
-const WA_ICON = `<svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4C5.7 19.8 5.2 17.8 5.2 15.8 5.2 9.9 10 5.2 16 5.2s10.8 4.7 10.8 10.6S22 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.3 3.5 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>`;
+const WA_ICON = `<svg viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M16 4C8.8 4 3 8.9 3 15c0 3.4 1.8 6.4 4.6 8.4-.2 1.9-1.1 3.6-2.6 4.9 2.9.2 5.6-.8 7.5-2.4 1.1.3 2.3.4 3.5.4 7.2 0 13-4.9 13-11S23.2 4 16 4z" fill="#fff"/>
+  <circle cx="10.5" cy="15" r="1.9" fill="#1FAF55"/><circle cx="16" cy="15" r="1.9" fill="#1FAF55"/><circle cx="21.5" cy="15" r="1.9" fill="#1FAF55"/>
+</svg>`;
 
 function lightsOn(){
   if (lit) return; lit = true; track("lights_on");
@@ -712,7 +709,7 @@ function lightsOn(){
   setTimeout(() => {
     $("#widget").classList.add("wa");
     $("#fabIcon").innerHTML = WA_ICON;
-    $("#fab").setAttribute("aria-label","Chat with us");
+    $("#fab").setAttribute("aria-label","Click to text us");
   }, 900);
   /* chat bubble pops up, "typing…" then the message */
   setTimeout(() => $("#bubble").classList.add("show"), 1800);
@@ -745,10 +742,14 @@ function openWith(topicName, eventName){
   if (c) c.click();
   openSheet();
 }
-$("#offerBtn").addEventListener("click", () => openWith("the founding offer", "offer_claim"));
 $("#consultBtn").addEventListener("click", () => openWith("a free Vision Call", "vision_call_click"));
+$("#bioCta").addEventListener("click", () => openWith("a free Vision Call", "bio_cta_click"));
 
 /* every visit (and every refresh) starts in the dark */
+
+/* when Sarah's bubble is showing, hide the curved "Click to Text" (and show it again when she's gone) */
+new MutationObserver(() => $("#widget").classList.toggle("talking", $("#bubble").classList.contains("show")))
+  .observe($("#bubble"), { attributes: true, attributeFilter: ["class"] });
 
 /* Sarah's bubble steps aside when the bottom buttons are on screen (the red 1 stays) */
 (function(){
