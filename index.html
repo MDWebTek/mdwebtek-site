@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>MDWebTek — Turn On the Lights</title>
+<meta name="description" content="It's dark in here. Tap to turn on the lights." />
+<meta name="theme-color" content="#000000" />
+<!-- Link preview (what shows when you text someone the link) -->
+<meta property="og:title" content="MDWebTek · It's dark in here… 🔦" />
+<meta property="og:description" content="Tap to turn on the lights." />
+<meta property="og:image" content="/og.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FBF7F0; --ink:#1A1714; --muted:#6B635A; --card:#FFFFFF;
+    --glow:#FFC83D; --wa:#25D366; --wa-dark:#128C7E; --line:#ECE4D8;
+    --x:50vw; --y:40vh; --beam:0px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"DM Sans",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;letter-spacing:-.02em;line-height:1.1}
+  main{max-width:520px;margin:0 auto;padding:20px 20px 140px}
+
+  /* ---------- PAGE CONTENT ---------- */
+  .proof-bar{
+    display:flex;align-items:center;gap:10px;justify-content:center;
+    background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;
+    font-size:14px;font-weight:500;margin:6px auto 26px;width:fit-content;
+  }
+  .stars{color:var(--glow);letter-spacing:2px}
+  .faces{display:flex}
+  .faces span{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);
+    margin-left:-8px;display:grid;place-items:center;font-size:12px;background:#E9DCC6;color:var(--ink);font-weight:700}
+  .faces span:first-child{margin-left:0}
+
+  .hero h1{font-size:clamp(32px,9vw,46px);font-weight:800;margin-bottom:14px}
+  .hero h1 em{font-style:normal;background:linear-gradient(transparent 60%,var(--glow) 60%)}
+  .hero p{font-size:18px;color:var(--muted);margin-bottom:22px}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 34px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center}
+  .stat b{display:block;font-family:"Fraunces",serif;font-size:26px}
+  .stat small{color:var(--muted);font-size:12px}
+
+  .section-title{font-size:28px;margin:6px 0 14px}
+  .reviews{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin:0 -20px 34px;padding:4px 20px 12px;scrollbar-width:none}
+  .reviews::-webkit-scrollbar{display:none}
+  .review{flex:0 0 84%;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:20px;box-shadow:0 6px 20px rgba(60,40,10,.06)}
+  .review .stars{font-size:15px;margin-bottom:8px}
+  .review p{font-size:17px;margin-bottom:14px}
+  .who{display:flex;align-items:center;gap:10px;font-size:14px}
+  .who i{width:36px;height:36px;border-radius:50%;background:#E9DCC6;display:grid;place-items:center;font-style:normal;font-weight:700}
+  .who small{display:block;color:var(--muted)}
+  .swipe-hint{font-size:13px;color:var(--muted);margin:-26px 0 34px;text-align:right}
+
+  .founder{background:var(--ink);color:#fff;border-radius:28px;overflow:hidden;margin-bottom:28px}
+  .founder .photo{aspect-ratio:4/5;background:#2a2622 center/cover no-repeat;position:relative;display:grid;place-items:center;
+    font-family:"Fraunces",serif;font-size:80px;color:#5a5249}
+  .founder .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,var(--ink))}
+  .founder .body{padding:0 22px 26px;margin-top:-40px;position:relative;z-index:1}
+  .founder h2{font-size:30px;margin-bottom:4px}
+  .founder .role{color:var(--glow);font-size:14px;font-weight:700;margin-bottom:12px;letter-spacing:.04em;text-transform:uppercase}
+  .founder p{color:#D8D0C4;font-size:16px;margin-bottom:12px}
+  .sig{font-family:"Fraunces",serif;font-style:italic;font-size:22px;color:#fff}
+
+  .final{text-align:center;padding:10px 0}
+  .final h2{font-size:30px;margin-bottom:8px}
+  .final p{color:var(--muted);margin-bottom:18px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    border:0;border-radius:16px;padding:17px;font:700 17px "DM Sans",sans-serif;cursor:pointer;text-decoration:none}
+  .btn-wa{background:var(--wa);color:#063;box-shadow:0 8px 24px rgba(37,211,102,.35)}
+  .btn-sms{background:#fff;color:var(--ink);border:1.5px solid var(--line);margin-top:10px}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px}
+
+  /* ---------- THE DARK ROOM ---------- */
+  .dark{
+    position:fixed;inset:0;z-index:50;background:#000;
+    /* the flashlight "hole" you can drag around */
+    -webkit-mask-image:radial-gradient(circle var(--beam) at var(--x) var(--y),transparent 0,transparent 55%,#000 100%);
+            mask-image:radial-gradient(circle var(--beam) at var(--x) var(--y),transparent 0,transparent 55%,#000 100%);
+    transition:--beam .3s;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#3a3a3a;text-align:center;padding:30px;touch-action:none;
+  }
+  .dark h1{font-size:30px;color:#4a4a4a;margin-bottom:10px;font-weight:600}
+  .dark p{font-size:15px;color:#333}
+  .dark.lit{animation:flicker .9s steps(1) forwards;pointer-events:none}
+  @keyframes flicker{
+    0%{opacity:1}10%{opacity:.15}18%{opacity:1}28%{opacity:.05}36%{opacity:.8}
+    46%{opacity:0}100%{opacity:0;visibility:hidden}
+  }
+  .burst{position:fixed;z-index:49;pointer-events:none;border-radius:50%;
+    width:20px;height:20px;right:46px;bottom:56px;background:radial-gradient(circle,#fff6d6,var(--glow) 40%,transparent 70%);
+    opacity:0}
+  .burst.go{animation:burst 1s ease-out forwards}
+  @keyframes burst{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(120)}}
+
+  /* ---------- BOTTOM-RIGHT WIDGET ---------- */
+  .widget{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:60;
+    display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+  .label{background:#111;color:#fff;border:1px solid #333;font-size:14px;font-weight:700;padding:9px 14px;border-radius:14px;
+    position:relative;animation:bob 2s ease-in-out infinite}
+  .label::after{content:"";position:absolute;right:24px;bottom:-6px;width:12px;height:12px;background:#111;
+    border-right:1px solid #333;border-bottom:1px solid #333;transform:rotate(45deg)}
+  @keyframes bob{50%{transform:translateY(-4px)}}
+  .fab{width:68px;height:68px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;font-size:32px;
+    background:#1b1b1b;box-shadow:0 0 0 0 rgba(255,200,61,.6);animation:pulse 1.8s infinite;
+    transition:transform .2s,background .4s}
+  .fab:active{transform:scale(.92)}
+  @keyframes pulse{70%{box-shadow:0 0 0 18px rgba(255,200,61,0)}100%{box-shadow:0 0 0 0 rgba(255,200,61,0)}}
+  .fab svg{width:36px;height:36px}
+  .widget.wa .fab{background:var(--wa);animation:pulsewa 2s infinite}
+  @keyframes pulsewa{70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}}
+  .widget.wa .label{display:none}
+  .dot{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:#ff3b30;border:2px solid #fff;
+    color:#fff;font-size:10px;font-weight:700;display:none;place-items:center}
+  .widget.wa .dot{display:grid}
+
+  .bubble{background:#fff;color:var(--ink);border-radius:18px 18px 4px 18px;padding:12px 14px;max-width:250px;
+    box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:15px;transform-origin:bottom right;
+    transform:scale(.5);opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.2,1.4,.4,1);position:relative}
+  .bubble.show{transform:scale(1);opacity:1;pointer-events:auto}
+  .bubble b{display:block;font-size:13px;color:var(--wa-dark)}
+  .bubble .x{position:absolute;top:-8px;left:-8px;width:22px;height:22px;border-radius:50%;border:0;background:#ddd;font-size:12px;cursor:pointer}
+  .typing{display:inline-flex;gap:3px;padding:4px 0}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#bbb;animation:t 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes t{50%{transform:translateY(-4px);background:#888}}
+
+  /* ---------- CHAT SHEET ---------- */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;opacity:0;pointer-events:none;transition:.25s}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;background:#fff;border-radius:24px 24px 0 0;
+    padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.9,.3,1);
+    max-width:520px;margin:0 auto}
+  .open .scrim{opacity:1;pointer-events:auto}
+  .open .sheet{transform:none}
+  .grab{width:40px;height:5px;border-radius:9px;background:#ddd;margin:0 auto 16px}
+  .sheet-head{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+  .avatar{width:52px;height:52px;border-radius:50%;background:#E9DCC6 center/cover;position:relative;flex:none;
+    display:grid;place-items:center;font-weight:700;font-family:"Fraunces",serif;font-size:22px}
+  .avatar::after{content:"";position:absolute;right:0;bottom:2px;width:13px;height:13px;border-radius:50%;background:var(--wa);border:2px solid #fff}
+  .sheet-head h3{font-size:20px}
+  .online{font-size:13px;color:var(--wa-dark);font-weight:700}
+  .reply-time{display:flex;align-items:center;gap:8px;background:#F2FBF5;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+  .msg{background:#DCF8C6;border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:15px;margin:0 0 14px auto;width:fit-content;max-width:90%}
+  .msg small{display:block;color:#6a8a6a;font-size:11px;text-align:right}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font:500 14px "DM Sans";cursor:pointer}
+  .chip.on{border-color:var(--wa);background:#F2FBF5}
+  .privacy{text-align:center;font-size:12px;color:var(--muted);margin-top:10px}
+
+  /* ---------- NEW: review tags, screenshot, offer ---------- */
+  .tag{display:inline-block;font-size:12px;font-weight:700;background:#FFF3D1;color:#7a5600;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+  .stat b{font-size:24px}
+  .screenshot{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin-bottom:30px;text-align:center}
+  .ss-label{font-weight:700;margin-bottom:12px}
+  .screenshot img{width:100%;max-width:340px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.12);display:block;margin:0 auto}
+  .screenshot small{display:block;color:var(--muted);font-size:12px;margin-top:10px}
+  .offer{background:linear-gradient(160deg,#1A1714,#3a2c10);color:#fff;border-radius:28px;padding:26px 22px;margin-bottom:28px;text-align:center;
+    box-shadow:0 12px 40px rgba(255,200,61,.25)}
+  .offer-tag{display:inline-block;background:var(--glow);color:#1A1714;font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+  .offer h2{font-size:30px;margin-bottom:8px}
+  .offer p{color:#E8DFD1;margin-bottom:16px}
+  .countdown{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+  .countdown div{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 10px;min-width:62px}
+  .countdown b{display:block;font-family:"Fraunces",serif;font-size:24px}
+  .countdown small{font-size:11px;color:#cfc4b4}
+  .spots{font-size:14px;color:var(--glow);font-weight:700;margin-bottom:16px}
+  .sheet-offer{background:#FFF3D1;color:#5a4000;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+
+  /* ---------- PHONE-ONLY EXTRAS ---------- */
+  .is-phone .fab{background:radial-gradient(circle at 50% 40%,#4a3a12,#1b1b1b 70%);
+    box-shadow:0 0 28px 6px rgba(255,200,61,.45);animation:pulse 1.8s infinite, glow 1.8s infinite}
+  @keyframes glow{50%{filter:brightness(1.35)}}
+  .is-phone .widget.wa .fab{background:var(--wa);animation:pulsewa 2s infinite}
+  .widget.nudge{animation:wiggle .5s}
+  .widget.nudge .label{transform:scale(1.12)}
+  @keyframes wiggle{20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+  .dark .arrow{display:inline-block;animation:point 1s ease-in-out infinite}
+  @keyframes point{50%{transform:translate(5px,5px)}}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ THE REAL PAGE (hidden in the dark at first) ============ -->
+<main id="page">
+  <div class="proof-bar">
+    <span class="stars">★★★★★</span>
+    <span id="proofText">Real reviews from real clients</span>
+  </div>
+
+  <section class="hero">
+    <h1 id="headline">Now that you can see… <em>let's make sure your customers can see you.</em></h1>
+    <p id="subhead">Custom websites, custom ads, and custom apps for small businesses. Not a big agency. A real team that texts you back.</p>
+    <button class="btn btn-wa" id="consultBtn" style="margin-bottom:24px">📅 Book my free 30-min consultation</button>
+  </section>
+
+  <div class="stats" id="stats"></div>
+
+  <h2 class="section-title">What real clients say</h2>
+  <div class="reviews" id="reviews"></div>
+  <div class="swipe-hint">swipe →</div>
+
+  <section class="screenshot" id="screenshotBox">
+    <div class="ss-label">📱 Straight from a client's text</div>
+    <img id="screenshotImg" alt="Text message from a client about their new leads" loading="lazy" />
+    <small id="screenshotNote">Name hidden for privacy. Shared with permission.</small>
+  </section>
+
+  <section class="offer" id="offer">
+    <div class="offer-tag">🔥 Founding Client Offer</div>
+    <h2 id="offerTitle">First 5 businesses only</h2>
+    <p id="offerText">Your offer details go here.</p>
+    <div class="countdown" id="countdown"></div>
+    <div class="spots"><span id="spotsLeft">5</span> of 5 spots left · ends <span id="offerEndText">Dec 31, 2026</span></div>
+    <button class="btn btn-wa" id="offerBtn">💬 Claim my spot</button>
+  </section>
+
+  <section class="founder">
+    <div class="photo" id="founderPhoto">🙂</div>
+    <div class="body">
+      <h2 id="founderName">Hi, I'm Your Name</h2>
+      <div class="role" id="founderRole">Founder</div>
+      <p id="founderBio1">Write 2–3 short lines here. Why you started this. Who you help. What makes you different.</p>
+      <p id="founderBio2">Then end with an easy invite: "Tap the green button and tell me what you need. I'll text you back myself."</p>
+      <div class="sig" id="founderSig">— Your Name</div>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>Got a business? Let's turn its lights on. 💡</h2>
+    <p>Book your <b>free 30-minute consultation</b> by text. No forms. No pushy sales.</p>
+    <a class="btn btn-wa" data-go="wa" href="#">💬 Message on WhatsApp</a>
+    <a class="btn btn-sms" data-go="sms" href="#">✉️ Send a regular text</a>
+  </section>
+
+  <footer>© <span id="yr"></span> · MDWebTek</footer>
+</main>
+
+<!-- ============ THE DARK ROOM ============ -->
+<div class="burst" id="burst"></div>
+<div class="dark" id="dark">
+  <h1>It's dark in here…</h1>
+  <p id="darkHint">Move your mouse to peek 👀</p>
+</div>
+
+<!-- ============ BOTTOM-RIGHT WIDGET ============ -->
+<div class="widget" id="widget">
+  <div class="bubble" id="bubble">
+    <button class="x" id="bubbleX" aria-label="Close">✕</button>
+    <b id="bubbleName">Your Name</b>
+    <span id="bubbleText"><span class="typing"><i></i><i></i><i></i></span></span>
+  </div>
+  <div class="label" id="label">Tap to Turn On the Lights</div>
+  <button class="fab" id="fab" aria-label="Turn on the lights">
+    <span id="fabIcon">🔦</span>
+    <span class="dot">1</span>
+  </button>
+</div>
+
+<!-- ============ CHAT SHEET ============ -->
+<div id="sheetWrap">
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" role="dialog" aria-label="Start a chat">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <div class="avatar" id="sheetAvatar">Y</div>
+      <div><h3 id="sheetName">Your Name</h3><div class="online" id="onlineText">● Online now</div></div>
+    </div>
+    <div class="reply-time">⚡ <span>Usually replies in <b id="replyTime">~5 minutes</b></span></div>
+    <div class="sheet-offer" id="sheetOffer">🔥 Founding offer: <b><span id="sheetSpots">5</span> spots left</b> · ends Dec 31</div>
+    <div class="msg"><span id="previewMsg"></span><small>your first message ✓✓</small></div>
+    <div class="chips" id="chips"></div>
+    <a class="btn btn-wa" data-go="wa" href="#">💬 Start chat on WhatsApp</a>
+    <a class="btn btn-sms" data-go="sms" href="#">✉️ Or send an iMessage / text</a>
+    <div class="privacy">🔒 Your number stays private. No spam, ever.</div>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   ✏️  EDIT THIS PART ONLY  ✏️
+   ===================================================== */
+const CONFIG = {
+  phone: "15555555555",            // your number: country code + number, digits only (US = 1...)
+  // Who answers the chat
+  chatName: "Sarah",
+  chatRole: "MDWebTek Team",
+  chatPhoto: "",                    // e.g. "sarah.jpg" ("" = shows the letter S)
+
+  // You (the founder section)
+  name: "Your Name",                // ← your full name
+  role: "Founder · MDWebTek",
+  photo: "",                        // e.g. "founder.jpg" (put the file next to index.html)
+  replyTime: "~30 minutes",
+  hours: { start: 9, end: 21 },     // when you show "Online now" (24-hour clock, visitor's time)
+  proofText: "Real reviews from real clients",
+  bubbleText: "Hi, I'm Sarah 👋 Want a free 30-minute consultation? Tell me what your business does and I'll book you in.",
+  firstMessage: "Hi Sarah! I just turned on the lights 💡 I'm interested in",
+  topics: ["a free 30-min consult", "a custom website", "custom ads", "a custom app", "the founding offer"],
+
+  // The 3 number boxes. ONLY true numbers!
+  stats: [
+    { count: 11, label: "leads in 13 days for a client's ads" },
+    { count: 10, suffix: "+ yrs", label: "building businesses" },
+    { count: 30, prefix: "~", suffix: " min", label: "avg reply time" }
+  ],
+
+  bio1: "I've spent 10+ years building businesses of my own: running Facebook ads, making websites, and building apps. I learned what works the hard way, with my own money.",
+  bio2: "Now I help small businesses skip the guessing. No cookie-cutter packages: every quote is custom, because every business is different. Tap the green button, tell us about your business, and Sarah will book your free 30-minute consultation.",
+
+  // ⚠️ Only REAL reviews from REAL clients (ask them first). tag = what you did for them.
+  reviews: [
+    { stars: 5, tag: "Facebook Ads", text: "[Paste real review #1 here]", name: "First name", detail: "Their business type" },
+    { stars: 5, tag: "Facebook Ads", text: "[Paste real review #2 here]", name: "First name", detail: "Their business type" },
+    { stars: 5, tag: "Website",      text: "[Paste real review #3 here]", name: "First name", detail: "Their business type" }
+  ],
+
+  // Client text screenshot: put the picture next to index.html, type its name here. "" = hide it.
+  screenshot: "",
+
+  // Founding client offer
+  offer: {
+    on: true,
+    title: "First 5 businesses only",
+    text: "Custom apps, custom ads, and custom websites. Start with a free 30-minute consultation, get a custom quote made for your business, and lock in founding-client pricing.",
+    spotsLeft: 5,            // change this by hand when someone signs up (be honest!)
+    totalSpots: 5,
+    ends: "2026-12-31T23:59:59-05:00",   // Dec 31, 2026, midnight New York time
+    endText: "Dec 31, 2026"
+  }
+};
+/* ===================================================== */
+
+const $ = s => document.querySelector(s);
+const root = document.documentElement;
+
+/* fill page from CONFIG */
+$("#proofText").textContent = CONFIG.proofText;
+$("#founderName").textContent = "Hi, I'm " + CONFIG.name.split(" ")[0];
+$("#founderRole").textContent = CONFIG.role;
+$("#founderBio1").textContent = CONFIG.bio1;
+$("#founderBio2").textContent = CONFIG.bio2;
+$("#founderSig").textContent = "— " + CONFIG.name;
+$("#bubbleName").textContent = `${CONFIG.chatName} · ${CONFIG.chatRole}`;
+$("#sheetName").innerHTML = `${CONFIG.chatName} <small style="font:500 13px 'DM Sans';color:#6B635A">· ${CONFIG.chatRole}</small>`;
+$("#replyTime").textContent = CONFIG.replyTime;
+$("#sheetAvatar").textContent = CONFIG.chatName[0];
+$("#yr").textContent = new Date().getFullYear();
+if (CONFIG.photo) {
+  $("#founderPhoto").style.backgroundImage = `url(${CONFIG.photo})`; $("#founderPhoto").textContent = "";
+}
+if (CONFIG.chatPhoto) {
+  $("#sheetAvatar").style.backgroundImage = `url(${CONFIG.chatPhoto})`; $("#sheetAvatar").textContent = "";
+}
+const h = new Date().getHours();
+if (h < CONFIG.hours.start || h >= CONFIG.hours.end) {
+  $("#onlineText").textContent = "● Away — I'll reply first thing";
+  $("#onlineText").style.color = "#b07800";
+}
+/* number boxes */
+$("#stats").innerHTML = CONFIG.stats.map(s => s.text
+  ? `<div class="stat"><b style="font-size:16px;line-height:1.9">${s.text}</b><small>${s.label}</small></div>`
+  : `<div class="stat"><b data-count="${s.count}" data-prefix="${s.prefix||""}" data-suffix="${s.suffix||""}">0</b><small>${s.label}</small></div>`
+).join("");
+
+/* client screenshot */
+if (CONFIG.screenshot) $("#screenshotImg").src = CONFIG.screenshot;
+else $("#screenshotBox").style.display = "none";
+
+/* founding offer + countdown (hides itself after the deadline or when spots run out) */
+const O = CONFIG.offer, endTime = new Date(O.ends).getTime();
+const offerLive = () => O.on && O.spotsLeft > 0 && Date.now() < endTime;
+if (offerLive()) {
+  $("#offerTitle").textContent = O.title;
+  $("#offerText").textContent = O.text;
+  $("#spotsLeft").textContent = O.spotsLeft;
+  $("#offerEndText").textContent = O.endText;
+  $("#sheetSpots").textContent = O.spotsLeft;
+  document.querySelector(".spots").innerHTML = `<span>${O.spotsLeft}</span> of ${O.totalSpots} spots left · ends ${O.endText}`;
+  const tick = () => {
+    let s = Math.max(0, Math.floor((endTime - Date.now())/1000));
+    if (!s) { $("#offer").style.display = $("#sheetOffer").style.display = "none"; return; }
+    const d = Math.floor(s/86400), hh = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), sec = s%60;
+    $("#countdown").innerHTML = [[d,"days"],[hh,"hrs"],[m,"min"],[sec,"sec"]]
+      .map(([v,l]) => `<div><b>${String(v).padStart(2,"0")}</b><small>${l}</small></div>`).join("");
+  };
+  tick(); setInterval(tick, 1000);
+} else {
+  $("#offer").style.display = "none"; $("#sheetOffer").style.display = "none";
+  CONFIG.topics = CONFIG.topics.filter(t => t !== "the founding offer");
+}
+
+$("#reviews").innerHTML = CONFIG.reviews.map(r => `
+  <article class="review">
+    <div class="stars">${"★".repeat(r.stars)}${r.tag ? `<span class="tag">${r.tag}</span>` : ""}</div>
+    <p>“${r.text}”</p>
+    <div class="who"><i>${r.name[0]}</i><div><b>${r.name}</b><small>${r.detail}</small></div></div>
+  </article>`).join("");
+
+/* message builder + topic chips (tiny "yes" before the big "yes") */
+let topic = CONFIG.topics[0];
+const msg = () => `${CONFIG.firstMessage} ${topic}.`;
+$("#chips").innerHTML = CONFIG.topics.map((t,i)=>`<button class="chip ${i?"":"on"}" data-t="${t}">${t}</button>`).join("");
+$("#chips").addEventListener("click", e => {
+  const c = e.target.closest(".chip"); if (!c) return;
+  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on"); topic = c.dataset.t; updateLinks();
+});
+function updateLinks(){
+  $("#previewMsg").textContent = msg();
+  const t = encodeURIComponent(msg());
+  document.querySelectorAll('[data-go="wa"]').forEach(a => a.href = `https://wa.me/${CONFIG.phone}?text=${t}`);
+  document.querySelectorAll('[data-go="sms"]').forEach(a => a.href = `sms:+${CONFIG.phone}?&body=${t}`);
+}
+updateLinks();
+document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", () => track("chat_" + a.dataset.go)));
+
+/* simple tracking hook — swap in Vercel Analytics / Meta Pixel later */
+function track(name){ try{ window.va && window.va("event",{name}); }catch(e){} console.log("event:", name); }
+
+/* ---------- FLASHLIGHT PEEK ---------- */
+const dark = $("#dark");
+let lit = false;
+const isPhone = matchMedia("(hover: none) and (pointer: coarse)").matches;
+function moveBeam(x, y, r = 110){ root.style.setProperty("--x", x+"px"); root.style.setProperty("--y", y+"px"); root.style.setProperty("--beam", r+"px"); }
+
+if (!isPhone) {
+  /* ===== DESKTOP: mouse = flashlight (unchanged) ===== */
+  dark.addEventListener("pointermove", e => moveBeam(e.clientX, e.clientY));
+  dark.addEventListener("pointerdown", e => moveBeam(e.clientX, e.clientY));
+  dark.addEventListener("pointerup", () => root.style.setProperty("--beam","0px"));
+  setTimeout(() => {
+    if (lit) return;
+    let t = 0; const id = setInterval(() => {
+      t += .05; if (lit || t > 3.2) { clearInterval(id); if(!lit) root.style.setProperty("--beam","0px"); return; }
+      moveBeam(innerWidth*(.5+.3*Math.sin(t*2)), innerHeight*(.35+.1*Math.cos(t*3)));
+    }, 30);
+  }, 1200);
+} else {
+  /* ===== PHONE: the light moves by itself and lands on the button ===== */
+  document.body.classList.add("is-phone");
+  $("#darkHint").innerHTML = 'Tap the flashlight <span class="arrow">↘</span>';
+  let cur = { x: innerWidth/2, y: -150, r: 0 }, anim = null, dragging = false, startPt = null;
+
+  const center = el => { const b = el.getBoundingClientRect(); return { x: b.left + b.width/2, y: b.top + b.height/2 }; };
+  const buttonSpot = () => ({ ...center($("#fab")), r: 95, hold: 0 });
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+
+  /* glide the light through a list of stops: {x, y, r, hold(ms)} */
+  function glide(stops, ms = 750){
+    cancelAnimationFrame(anim);
+    let i = 0, from = { ...cur }, t0 = performance.now(), holding = false;
+    (function step(now){
+      if (lit || dragging) return;
+      const to = stops[i];
+      if (!holding) {
+        const p = Math.min(1, (now - t0) / ms), e = ease(p);
+        cur = { x: from.x + (to.x-from.x)*e, y: from.y + (to.y-from.y)*e, r: from.r + (to.r-from.r)*e };
+        moveBeam(cur.x, cur.y, cur.r);
+        if (p === 1) { holding = true; t0 = now; }
+      } else if (now - t0 >= (to.hold || 0)) {
+        if (++i >= stops.length) return;
+        holding = false; from = { ...cur }; t0 = now;
+      }
+      anim = requestAnimationFrame(step);
+    })(performance.now());
+  }
+
+  /* the sweep: stars → headline → a review → the button (about 4 seconds) */
+  function sweep(){
+    const firstReview = document.querySelector(".review");
+    const stops = [
+      { ...center($(".proof-bar")), r: 120, hold: 450 },
+      { ...center($(".hero h1")), r: 130, hold: 350 },
+    ];
+    if (firstReview && firstReview.getBoundingClientRect().top < innerHeight - 220)
+      stops.push({ ...center(firstReview), r: 120, hold: 350 });
+    stops.push(buttonSpot());
+    glide(stops);
+  }
+  setTimeout(sweep, 700);
+
+  /* wrong tap = friendly "over here!" wiggle (finger drag still peeks, as a secret bonus) */
+  dark.addEventListener("pointerdown", e => { startPt = { x: e.clientX, y: e.clientY }; });
+  dark.addEventListener("pointermove", e => {
+    if (!startPt) return;
+    if (Math.hypot(e.clientX-startPt.x, e.clientY-startPt.y) > 12) dragging = true;
+    if (dragging) { cur = { x: e.clientX, y: e.clientY - 90, r: 110 }; moveBeam(cur.x, cur.y, cur.r); }
+  });
+  dark.addEventListener("pointerup", () => {
+    const wasDrag = dragging; dragging = false; startPt = null;
+    if (!wasDrag) {
+      const w = $("#widget"); w.classList.remove("nudge"); void w.offsetWidth; w.classList.add("nudge");
+      navigator.vibrate && navigator.vibrate([15, 40, 15]);
+      track("dark_tap_nudge");
+    }
+    glide([buttonSpot()], 500);
+  });
+  addEventListener("resize", () => { if (!lit && !dragging) glide([buttonSpot()], 300); });
+}
+
+/* ---------- CLICK SOUND (made in code, no file needed) ---------- */
+function clickSound(){
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    const buf = ctx.createBuffer(1, ctx.sampleRate*.05, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i=0;i<d.length;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/d.length, 6);
+    const src = ctx.createBufferSource(), g = ctx.createGain(); g.gain.value = .5;
+    src.buffer = buf; src.connect(g).connect(ctx.destination); src.start();
+  }catch(e){}
+}
+
+/* ---------- COUNT-UP NUMBERS ---------- */
+function countUp(){
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const end = +el.dataset.count, dec = +(el.dataset.dec||0), suf = el.dataset.suffix||"", pre = el.dataset.prefix||"";
+    const t0 = performance.now();
+    (function step(now){
+      const p = Math.min(1,(now-t0)/1200), v = end*(1-Math.pow(1-p,3));
+      el.textContent = pre + v.toFixed(dec) + suf; if (p<1) requestAnimationFrame(step);
+    })(t0);
+  });
+}
+
+/* ---------- LIGHTS ON! ---------- */
+const WA_ICON = `<svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4C5.7 19.8 5.2 17.8 5.2 15.8 5.2 9.9 10 5.2 16 5.2s10.8 4.7 10.8 10.6S22 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.3 3.5 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>`;
+
+function lightsOn(){
+  if (lit) return; lit = true; track("lights_on");
+  clickSound(); navigator.vibrate && navigator.vibrate(30);
+  $("#burst").classList.add("go");
+  dark.classList.add("lit");
+  root.style.setProperty("--beam","0px");
+  document.querySelector('meta[name="theme-color"]').content = "#FBF7F0";
+  setTimeout(countUp, 500);
+  /* flashlight turns into WhatsApp button */
+  setTimeout(() => {
+    $("#widget").classList.add("wa");
+    $("#fabIcon").innerHTML = WA_ICON;
+    $("#fab").setAttribute("aria-label","Chat with us");
+  }, 900);
+  /* chat bubble pops up, "typing…" then the message */
+  setTimeout(() => $("#bubble").classList.add("show"), 1800);
+  setTimeout(() => $("#bubbleText").textContent = CONFIG.bubbleText, 3300);
+  try{ sessionStorage.setItem("lit","1"); }catch(e){}
+}
+
+$("#fab").addEventListener("click", () => lit ? openSheet() : lightsOn());
+$("#bubble").addEventListener("click", e => { if (!e.target.closest(".x")) openSheet(); });
+$("#bubbleX").addEventListener("click", e => { e.stopPropagation(); $("#bubble").classList.remove("show"); });
+function openSheet(){ track("sheet_open"); $("#bubble").classList.remove("show"); $("#sheetWrap").classList.add("open"); }
+$("#scrim").addEventListener("click", () => $("#sheetWrap").classList.remove("open"));
+/* buttons that open the chat card with a topic already picked */
+function openWith(topicName, eventName){
+  track(eventName);
+  const c = document.querySelector(`.chip[data-t="${topicName}"]`);
+  if (c) c.click();
+  openSheet();
+}
+$("#offerBtn").addEventListener("click", () => openWith("the founding offer", "offer_claim"));
+$("#consultBtn").addEventListener("click", () => openWith("a free 30-min consult", "consult_click"));
+
+/* returning in the same visit? skip the dark room */
+try{ if (sessionStorage.getItem("lit")) { dark.style.display="none"; lit=false; lightsOn(); } }catch(e){}
+</script>
+</body>
+</html>
